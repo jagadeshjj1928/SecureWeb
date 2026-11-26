@@ -1,0 +1,6 @@
+# Local configuration and secrets
+config/db.php
+
+# Temporary and local files
+*.log
+.DS_Store
