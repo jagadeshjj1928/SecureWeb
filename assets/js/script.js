@@ -114,18 +114,48 @@ registerForm.addEventListener("submit", async function(event) {
 
 });
 
-
 // Login Form
-loginForm.addEventListener("submit", function(event) {
+loginForm.addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
-    const email = document.getElementById("login-email").value;
-    const password =
-        document.getElementById("login-password").value;
+    const email = document.getElementById("login-email").value.trim();
+    const password = document.getElementById("login-password").value;
 
-    message.style.color = "green";
-    message.textContent =
-        "Login form validated successfully!";
+    const csrfToken = document.querySelector(
+        'meta[name="csrf-token"]'
+    ).content;
 
-    console.log("Login email:", email);
+    try {
+        const response = await fetch("api/login.php", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRF-Token": csrfToken
+            },
+            body: JSON.stringify({
+                email: email,
+                password: password
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            message.style.color = "red";
+            message.textContent = result.message;
+            return;
+        }
+
+        message.style.color = "green";
+        message.textContent = result.message;
+
+        window.location.href = result.redirect;
+
+    } catch (error) {
+        message.style.color = "red";
+        message.textContent = "Unable to connect to the server.";
+        console.error(error);
+    }
 });
+

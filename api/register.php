@@ -1,7 +1,9 @@
-
 <?php
 
 session_start();
+
+header("Content-Type: application/json");
+
 $token = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
 
 if (
@@ -17,6 +19,9 @@ if (
 
     exit;
 }
+
+require_once "../config/db.php";
+
 header("Content-Type: application/json");
 
 require_once "../config/db.php";
