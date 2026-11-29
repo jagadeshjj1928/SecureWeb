@@ -1,120 +1,73 @@
 
 <?php
 session_start();
-
-if (empty($_SESSION['csrf_token'])) {
-    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-}
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="csrf-token"
-      content="<?php echo htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8'); ?>">
-    <title>Login & Registration</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-
+    <title>TechStore - Electronics Accessories</title>
+    <link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body>
 
-    <div class="container">
+<header class="store-header">
+    <div class="store-logo">TechStore</div>
 
-        <div class="form-box">
+    <nav>
+        <a href="index.php">Home</a>
+        <a href="products.php">Products</a>
+        <a href="cart.php">Cart</a>
 
-            <h1 id="form-title">Login</h1>
-            <p class="subtitle" id="form-subtitle">
-                Welcome back! Please login to your account.
-            </p>
+        <?php if (isset($_SESSION["user_id"])): ?>
+            <a href="orders.php">My Orders</a>
+            <a href="logout.php">Logout</a>
+        <?php else: ?>
+            <a href="login.php">Login</a>
+            <a href="register.php">Register</a>
+        <?php endif; ?>
+    </nav>
+</header>
 
-            <!-- Login Form -->
-            <form id="login-form">
+<section class="hero">
+    <div class="hero-content">
+        <h1>Upgrade Your Tech Experience</h1>
+        <p>Discover quality electronics accessories at affordable prices.</p>
+        <a href="products.php" class="shop-button">Shop Now</a>
+    </div>
+</section>
 
-                <div class="input-group">
-                    <label>Email Address</label>
-                    <input type="email" id="login-email"
-                           placeholder="Enter your email" required>
-                </div>
+<section class="categories">
+    <h2>Shop Electronics Accessories</h2>
 
-                <div class="input-group">
-                    <label>Password</label>
-                    <div class="password-box">
-                        <input type="password" id="login-password"
-                               placeholder="Enter your password" required>
-                        <span class="toggle-password"
-                              onclick="togglePassword('login-password', this)">
-                            Show
-                        </span>
-                    </div>
-                </div>
-
-                <div class="form-options">
-                    <label>
-                        <input type="checkbox"> Remember me
-                    </label>
-                    <a href="#">Forgot Password?</a>
-                </div>
-
-                <button type="submit" class="btn">Login</button>
-
-                <p class="switch-text">
-                    Don't have an account?
-                    <a href="#" onclick="showRegister(event)">Register</a>
-                </p>
-
-            </form>
-
-
-            <!-- Registration Form -->
-            <form id="register-form" class="hidden">
-
-                <div class="input-group">
-                    <label>Full Name</label>
-                    <input type="text" id="register-name"
-                           placeholder="Enter your full name" required>
-                </div>
-
-                <div class="input-group">
-                    <label>Email Address</label>
-                    <input type="email" id="register-email"
-                           placeholder="Enter your email" required>
-                </div>
-
-                <div class="input-group">
-                    <label>Password</label>
-                    <div class="password-box">
-                        <input type="password" id="register-password"
-                               placeholder="Create a password"
-                               minlength="8" required>
-                        <span class="toggle-password"
-                              onclick="togglePassword('register-password', this)">
-                            Show
-                        </span>
-                    </div>
-                </div>
-
-                <div class="input-group">
-                    <label>Confirm Password</label>
-                    <input type="password" id="confirm-password"
-                           placeholder="Confirm your password" required>
-                </div>
-
-                <button type="submit" class="btn">Create Account</button>
-
-                <p class="switch-text">
-                    Already have an account?
-                    <a href="#" onclick="showLogin(event)">Login</a>
-                </p>
-
-            </form>
-
-            <p id="message"></p>
-
+    <div class="category-container">
+        <div class="category-card">
+            <h3>Headphones</h3>
+            <p>Enjoy your favourite music.</p>
         </div>
 
-    </div>
+        <div class="category-card">
+            <h3>Chargers</h3>
+            <p>Keep your devices powered.</p>
+        </div>
 
-    <script src="assets/js/script.js"></script>
+        <div class="category-card">
+            <h3>Keyboards</h3>
+            <p>Improve your workspace.</p>
+        </div>
+
+        <div class="category-card">
+            <h3>Accessories</h3>
+            <p>Explore useful tech products.</p>
+        </div>
+    </div>
+</section>
+
+<footer class="store-footer">
+    <p>&copy; <?php echo date("Y"); ?> TechStore. All rights reserved.</p>
+</footer>
+
 </body>
 </html>

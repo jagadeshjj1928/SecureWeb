@@ -11,20 +11,77 @@ if (!isset($_SESSION["user_id"])) {
 $userName = $_SESSION["user_name"];
 ?>
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Dashboard</title>
+    <title>Student Task Management</title>
+
+    <meta name="csrf-token"
+          content="<?php echo htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8'); ?>">
 </head>
+
 <body>
 
     <h1>Welcome, <?php echo htmlspecialchars($userName, ENT_QUOTES, 'UTF-8'); ?>!</h1>
 
-    <p>You have successfully logged in to your Student Task Management System.</p>
+    <h2>Student Task Management</h2>
+
+    <!-- Add Task Form -->
+    <section>
+        <h3>Add New Task</h3>
+
+        <form id="task-form">
+
+            <label for="task-title">Task Title</label>
+            <input
+                type="text"
+                id="task-title"
+                maxlength="150"
+                required
+                placeholder="Enter task title"
+            >
+
+            <br><br>
+
+            <label for="task-description">Description</label>
+            <textarea
+                id="task-description"
+                placeholder="Enter task description"
+            ></textarea>
+
+            <br><br>
+
+            <label for="task-due-date">Due Date</label>
+            <input type="date" id="task-due-date">
+
+            <br><br>
+
+            <button type="submit">Add Task</button>
+
+        </form>
+
+        <p id="task-message"></p>
+    </section>
+
+    <hr>
+
+    <!-- Display Tasks -->
+    <section>
+        <h3>My Tasks</h3>
+
+        <div id="task-list">
+            Loading tasks...
+        </div>
+    </section>
+
+    <br>
 
     <a href="logout.php">Logout</a>
+
+    <script src="assets/js/dashboard.js"></script>
 
 </body>
 </html>
