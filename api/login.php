@@ -64,5 +64,5 @@ $_SESSION["user_name"] = $user["full_name"];
 echo json_encode([
     "success" => true,
     "message" => "Login successful!",
-    "redirect" => "dashboard.php"
+    "redirect" => "index.php"
 ]);
