@@ -98,10 +98,7 @@ registerForm.addEventListener("submit", async function(event) {
             return;
         }
 
-        message.style.color = "green";
-        message.textContent = result.message;
-
-        registerForm.reset();
+        window.location.href = "login.php?registered=1";
 
     } catch (error) {
 

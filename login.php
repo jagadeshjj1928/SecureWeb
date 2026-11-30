@@ -14,7 +14,7 @@ if (empty($_SESSION['csrf_token'])) {
     <meta name="csrf-token"
       content="<?php echo htmlspecialchars($_SESSION['csrf_token'], ENT_QUOTES, 'UTF-8'); ?>">
     <title>Login & Registration</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=3">
 
 </head>
 <body>
@@ -24,9 +24,11 @@ if (empty($_SESSION['csrf_token'])) {
         <div class="form-box">
 
             <h1 id="form-title">Login</h1>
-            <p class="subtitle" id="form-subtitle">
-                Welcome back! Please login to your account.
-            </p>
+            <?php if (isset($_GET['registered']) && $_GET['registered'] == '1'): ?>
+    <p class="success-message">
+        Registration successful! Please log in with your new account.
+    </p>
+<?php endif; ?>
 
             <!-- Login Form -->
             <form id="login-form">
