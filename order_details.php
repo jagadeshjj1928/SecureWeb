@@ -48,7 +48,7 @@ $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Order Details - TechStore</title>
-    <link rel="stylesheet" href="assets/css/style.css?v=2">
+    <link rel="stylesheet" href="assets/css/style.css?v=7">
 </head>
 <body>
 
@@ -65,6 +65,8 @@ $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 <div class="checkout-container">
     <h1>Order Details</h1>
+
+    <div class="checkout-summary order-details-card">
 
     <p><strong>Order Number:</strong>
         <?= htmlspecialchars((string)$order['id']) ?>
@@ -103,9 +105,13 @@ $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
         Total: €<?= number_format((float)$order['total_amount'], 2) ?>
     </h2>
 
-    <p>
-        <a href="orders.php">Back to My Orders</a>
-    </p>
+            <p>
+            <a href="orders.php" class="view-order-btn">
+                Back to My Orders
+            </a>
+        </p>
+
+    </div>
 </div>
 
 </body>

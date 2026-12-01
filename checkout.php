@@ -69,7 +69,7 @@ foreach ($cartProducts as $product) {
 
     <?php else: ?>
 
-        <div class="checkout-card">
+        <div class="checkout-summary">
             <h2>Order Summary</h2>
 
             <?php foreach ($cartProducts as $product): ?>

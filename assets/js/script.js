@@ -1,41 +1,21 @@
 
 const loginForm = document.getElementById("login-form");
 const registerForm = document.getElementById("register-form");
-
-const title = document.getElementById("form-title");
-const subtitle = document.getElementById("form-subtitle");
 const message = document.getElementById("message");
 
-// Switch to Registration
-function showRegister(event) {
-    event.preventDefault();
-
-    loginForm.classList.add("hidden");
-    registerForm.classList.remove("hidden");
-
-    title.textContent = "Create Account";
-    subtitle.textContent = "Sign up to get started with us.";
-
-    message.textContent = "";
-}
-
-// Switch to Login
-function showLogin(event) {
-    event.preventDefault();
-
-    registerForm.classList.add("hidden");
-    loginForm.classList.remove("hidden");
-
-    title.textContent = "Login";
-    subtitle.textContent =
-        "Welcome back! Please login to your account.";
-
-    message.textContent = "";
+// Display messages
+function showMessage(text, color) {
+    if (message) {
+        message.textContent = text;
+        message.style.color = color;
+    }
 }
 
 // Show / Hide Password
 function togglePassword(id, element) {
     const password = document.getElementById(id);
+
+    if (!password) return;
 
     if (password.type === "password") {
         password.type = "text";
@@ -46,113 +26,202 @@ function togglePassword(id, element) {
     }
 }
 
-// Registration Form Validation
+// Registration Form
+if (registerForm) {
 
-registerForm.addEventListener("submit", async function(event) {
+    registerForm.addEventListener("submit", async function(event) {
 
-    event.preventDefault();
+        event.preventDefault();
 
-    const name = document.getElementById("register-name").value.trim();
-    const email = document.getElementById("register-email").value.trim();
-    const password = document.getElementById("register-password").value;
-    const confirmPassword = document.getElementById("confirm-password").value;
+        const name = document.getElementById("register-name").value.trim();
+        const email = document.getElementById("register-email").value.trim();
+        const password = document.getElementById("register-password").value;
+        const confirmPassword = document.getElementById("confirm-password").value;
 
-    if (password.length < 8) {
-        message.textContent = "Password must contain at least 8 characters.";
-        message.style.color = "red";
-        return;
-    }
-
-    if (password !== confirmPassword) {
-        message.textContent = "Passwords do not match!";
-        message.style.color = "red";
-        return;
-    }
-
-    const csrfToken = document.querySelector(
-        'meta[name="csrf-token"]'
-    ).content;
-
-    try {
-
-        const response = await fetch("api/register.php", {
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json",
-                "X-CSRF-Token": csrfToken
-            },
-
-            body: JSON.stringify({
-                full_name: name,
-                email: email,
-                password: password
-            })
-        });
-
-        const result = await response.json();
-
-        if (!response.ok) {
-            message.style.color = "red";
-            message.textContent = result.message;
+        if (password.length < 8) {
+            showMessage("Password must contain at least 8 characters.", "red");
             return;
         }
 
-        window.location.href = "login.php?registered=1";
+        if (password !== confirmPassword) {
+            showMessage("Passwords do not match!", "red");
+            return;
+        }
 
-    } catch (error) {
+        try {
 
-        message.style.color = "red";
-        message.textContent = "Unable to connect to the server.";
+            const csrfToken = document.querySelector(
+                'meta[name="csrf-token"]'
+            ).content;
 
-        console.error(error);
+            const response = await fetch("api/register.php", {
+                method: "POST",
 
-    }
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRF-Token": csrfToken
+                },
 
-});
+                body: JSON.stringify({
+                    full_name: name,
+                    email: email,
+                    password: password
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || result.success === false) {
+                showMessage(result.message || "Registration failed.", "red");
+                return;
+            }
+
+            window.location.href = "login.php?registered=1";
+
+        } catch (error) {
+
+            showMessage("Unable to complete registration.", "red");
+            console.error(error);
+
+        }
+
+    });
+
+}
 
 // Login Form
-loginForm.addEventListener("submit", async function(event) {
+if (loginForm) {
 
-    event.preventDefault();
+    loginForm.addEventListener("submit", async function(event) {
 
-    const email = document.getElementById("login-email").value.trim();
-    const password = document.getElementById("login-password").value;
+        event.preventDefault();
 
-    const csrfToken = document.querySelector(
-        'meta[name="csrf-token"]'
-    ).content;
+        const email = document.getElementById("login-email").value.trim();
+        const password = document.getElementById("login-password").value;
 
-    try {
-        const response = await fetch("api/login.php", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "X-CSRF-Token": csrfToken
-            },
-            body: JSON.stringify({
-                email: email,
-                password: password
-            })
-        });
+        try {
 
-        const result = await response.json();
+            const csrfToken = document.querySelector(
+                'meta[name="csrf-token"]'
+            ).content;
 
-        if (!response.ok) {
-            message.style.color = "red";
-            message.textContent = result.message;
-            return;
+            const response = await fetch("api/login.php", {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRF-Token": csrfToken
+                },
+
+                body: JSON.stringify({
+                    email: email,
+                    password: password
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok || result.success !== true) {
+                showMessage(result.message || "Login failed.", "red");
+                return;
+            }
+
+            showMessage("Login successful!", "green");
+
+            window.location.href = "index.php";
+
+        } catch (error) {
+
+            showMessage("Unable to complete login.", "red");
+            console.error(error);
+
         }
 
-        message.style.color = "green";
-        message.textContent = result.message;
+    });
 
-        window.location.href = result.redirect;
+}
 
-    } catch (error) {
-        message.style.color = "red";
-        message.textContent = "Unable to connect to the server.";
-        console.error(error);
-    }
+
+// Add to Cart without reloading the page
+
+const cartForms = document.querySelectorAll(".add-to-cart-form");
+const cartNotification = document.getElementById("cart-notification");
+const cartCount = document.getElementById("cart-count");
+
+let cartNotificationTimer;
+
+function showCartNotification(message, success) {
+    if (!cartNotification) return;
+
+    clearTimeout(cartNotificationTimer);
+
+    cartNotification.textContent = message;
+
+    cartNotification.className = success
+        ? "cart-notification success"
+        : "cart-notification error";
+
+    cartNotification.style.display = "block";
+
+    cartNotificationTimer = setTimeout(() => {
+        cartNotification.style.display = "none";
+    }, 3000);
+}
+
+cartForms.forEach(function (form) {
+
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const button = form.querySelector(".add-cart-btn");
+        const formData = new FormData(form);
+
+        button.disabled = true;
+        button.textContent = "Adding...";
+
+        try {
+
+            const response = await fetch("add_to_cart.php", {
+                method: "POST",
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.success === true) {
+
+                showCartNotification(result.message, true);
+
+                if (cartCount) {
+                    cartCount.textContent = result.cart_count;
+                }
+
+            } else {
+
+                showCartNotification(
+                    result.message || "Unable to add product.",
+                    false
+                );
+
+            }
+
+        } catch (error) {
+
+            showCartNotification(
+                "Something went wrong. Please try again.",
+                false
+            );
+
+            console.error(error);
+
+        } finally {
+
+            button.disabled = false;
+            button.textContent = "Add to Cart";
+
+        }
+
+    });
+
 });
-

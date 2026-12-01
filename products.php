@@ -18,7 +18,7 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Our Products - TechStore</title>
-    <link rel="stylesheet" href="assets/css/style.css?v=2">
+    <link rel="stylesheet" href="assets/css/style.css?v=6">
 </head>
 <body>
 
@@ -28,7 +28,9 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <nav>
         <a href="index.php">Home</a>
         <a href="products.php">Products</a>
-        <a href="cart.php">Cart</a>
+        <a href="cart.php">
+    Cart (<span id="cart-count"><?= array_sum($_SESSION['cart'] ?? []) ?></span>)
+</a>
 
         <?php if (isset($_SESSION['user_id'])): ?>
             <a href="orders.php">My Orders</a>
@@ -43,6 +45,7 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <main class="products-container">
     <h1>Our Electronics Accessories</h1>
     <p>Browse our range of electronics accessories.</p>
+<div id="cart-notification" role="status" aria-live="polite"></div>
 
     <div class="products-grid">
 
@@ -66,7 +69,7 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <?= (int)$product['stock'] ?>
                 </p>
 
-                <form action="add_to_cart.php" method="POST">
+                <form action="add_to_cart.php" method="POST" class="add-to-cart-form">
     <input
         type="hidden"
         name="product_id"
@@ -87,6 +90,7 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     </div>
 </main>
+<script src="assets/js/script.js?v=5"></script>
 
 </body>
 </html>

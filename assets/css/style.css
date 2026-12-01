@@ -230,6 +230,77 @@ body {
 .auth-container a:hover {
     text-decoration: underline;
 }
+/* This is for login page */
+.auth-login-container {
+    width: 90%;
+    max-width: 420px;
+    margin: 60px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.10);
+}
+
+.auth-login-container h2 {
+    text-align: center;
+    color: #172554;
+    margin-bottom: 12px;
+}
+
+.auth-login-container > p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.auth-login-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.auth-login-container label {
+    font-weight: bold;
+    color: #333;
+}
+
+.auth-login-container input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.auth-login-container input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.auth-login-container button {
+    background-color: #172554;
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.auth-login-container button:hover {
+    background-color: #2563eb;
+}
+
+.auth-login-container a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.auth-login-container a:hover {
+    text-decoration: underline;
+}
 
 
 /* PRODUCTS PAGE */
@@ -623,7 +694,6 @@ body {
 
 
 
-
 @media (max-width: 480px) {
     .category-container {
         grid-template-columns: 1fr;
@@ -631,5 +701,183 @@ body {
 
     .hero h1 {
         font-size: 29px;
+    }
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* Improved Login and Registration Styling */
+
+.auth-container,
+.auth-login-container {
+    width: 90%;
+    max-width: 440px;
+    margin: 60px auto;
+    padding: 35px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.10);
+}
+
+.auth-login-container h1,
+.auth-container h1,
+.auth-container h2 {
+    text-align: center;
+    color: #172554;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+#form-subtitle {
+    text-align: center;
+    color: #666;
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 65px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    font-weight: bold;
+    color: #2563eb;
+    cursor: pointer;
+}
+
+.auth-login-container button,
+.auth-container button {
+    width: 100%;
+    padding: 14px;
+    background-color: #172554;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-login-container button:hover,
+.auth-container button:hover {
+    background-color: #2563eb;
+}
+
+.switch-text {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+#message {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 15px;
+    line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+    .auth-container,
+    .auth-login-container {
+        margin: 30px auto;
+        padding: 25px;
+    }
+}
+
+/* Floating Add to Cart Notification */
+
+#cart-notification {
+    display: none;
+    position: fixed;
+    top: 90px;
+    right: 25px;
+    max-width: 350px;
+    padding: 16px 22px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    z-index: 9999;
+    animation: cartSlideIn 0.3s ease;
+}
+
+/* Success notification */
+
+#cart-notification.success {
+    background-color: #15803d;
+    color: #ffffff;
+    border-left: 5px solid #86efac;
+}
+
+/* Error notification */
+
+#cart-notification.error {
+    background-color: #dc2626;
+    color: #ffffff;
+    border-left: 5px solid #fca5a5;
+}
+
+/* Notification animation */
+
+@keyframes cartSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Disabled Add to Cart button */
+
+.add-cart-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Shopping cart counter */
+
+#cart-count {
+    font-weight: bold;
+    color: #facc15;
+}
+
+/* Mobile responsive notification */
+
+@media (max-width: 600px) {
+    #cart-notification {
+        top: 100px;
+        left: 15px;
+        right: 15px;
+        max-width: none;
     }
 }
