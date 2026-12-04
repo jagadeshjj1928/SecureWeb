@@ -1,6 +1,8 @@
 
 <?php
-session_start();
+require_once __DIR__ . '/config/security.php';
+
+$csrfToken = generateCsrfToken();
 
 require_once 'config/db.php';
 
@@ -34,7 +36,14 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         <?php if (isset($_SESSION['user_id'])): ?>
             <a href="orders.php">My Orders</a>
-            <a href="logout.php">Logout</a>
+            <form action="logout.php" method="POST" class="logout-form">
+    <input type="hidden" name="csrf_token"
+        value="<?= htmlspecialchars(generateCsrfToken(), ENT_QUOTES, 'UTF-8') ?>">
+
+    <button type="submit" class="logout-btn">
+        Logout
+    </button>
+</form>
         <?php else: ?>
             <a href="login.php">Login</a>
             <a href="register.php">Register</a>
@@ -70,6 +79,7 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 </p>
 
                 <form action="add_to_cart.php" method="POST" class="add-to-cart-form">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
     <input
         type="hidden"
         name="product_id"

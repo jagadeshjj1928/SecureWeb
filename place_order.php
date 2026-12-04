@@ -1,8 +1,6 @@
-
 <?php
-session_start();
+require_once __DIR__ . '/config/security.php';
 
-require_once 'config/db.php';
 
 // Customer must be logged in
 if (!isset($_SESSION['user_id'])) {
@@ -15,6 +13,11 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: cart.php');
     exit;
 }
+
+// SECURITY: Validate CSRF token before processing the order.
+requireCsrfToken();
+
+require_once __DIR__ . '/config/db.php';
 
 $cart = $_SESSION['cart'] ?? [];
 
@@ -124,7 +127,12 @@ try {
         $pdo->rollBack();
     }
 
-    $_SESSION['error_message'] = $e->getMessage();
+    // Log technical error details
+    error_log("Order processing error: " . $e->getMessage());
+
+    // Display a safe error message
+    $_SESSION['error_message'] =
+        "Unable to place your order. Please try again.";
 
     header('Location: checkout.php');
     exit;

@@ -1,8 +1,8 @@
-
 <?php
-session_start();
+require_once __DIR__ . '/config/security.php';
+require_once __DIR__ . '/config/db.php';
 
-require_once 'config/db.php';
+$csrfToken = generateCsrfToken();
 
 $cart = $_SESSION['cart'] ?? [];
 $cartProducts = [];
@@ -41,7 +41,14 @@ if (!empty($cart)) {
 
         <?php if (isset($_SESSION['user_id'])): ?>
             <a href="orders.php">My Orders</a>
-            <a href="logout.php">Logout</a>
+            <form action="logout.php" method="POST" class="logout-form">
+    <input type="hidden" name="csrf_token"
+        value="<?= htmlspecialchars(generateCsrfToken(), ENT_QUOTES, 'UTF-8') ?>">
+
+    <button type="submit" class="logout-btn">
+        Logout
+    </button>
+</form>
         <?php else: ?>
             <a href="login.php">Login</a>
             <a href="register.php">Register</a>
@@ -72,43 +79,59 @@ if (!empty($cart)) {
                 <p>Price: €<?= number_format((float)$product['price'], 2) ?></p>
 
                 <form action="update_cart.php" method="POST" class="quantity-form">
-    <input
-        type="hidden"
-        name="product_id"
-        value="<?= (int)$product['id'] ?>"
-    >
 
-    <label>Quantity:</label>
+                    <!-- CSRF protection -->
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>"
+                    >
 
-    <input
-        type="number"
-        name="quantity"
-        value="<?= $quantity ?>"
-        min="1"
-        max="<?= (int)$product['stock'] ?>"
-        required
-    >
+                    <input
+                        type="hidden"
+                        name="product_id"
+                        value="<?= (int)$product['id'] ?>"
+                    >
 
-    <button type="submit" class="update-cart-btn">
-        Update
-    </button>
-</form>
+                    <label>Quantity:</label>
+
+                    <input
+                        type="number"
+                        name="quantity"
+                        value="<?= $quantity ?>"
+                        min="1"
+                        max="<?= (int)$product['stock'] ?>"
+                        required
+                    >
+
+                    <button type="submit" class="update-cart-btn">
+                        Update
+                    </button>
+                </form>
 
                 <p>
                     Subtotal: €<?= number_format($subtotal, 2) ?>
                 </p>
 
                 <form action="remove_from_cart.php" method="POST">
-    <input
-        type="hidden"
-        name="product_id"
-        value="<?= (int)$product['id'] ?>"
-    >
 
-    <button type="submit" class="remove-cart-btn">
-        Remove
-    </button>
-</form>
+                    <!-- CSRF protection -->
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="product_id"
+                        value="<?= (int)$product['id'] ?>"
+                    >
+
+                    <button type="submit" class="remove-cart-btn">
+                        Remove
+                    </button>
+                </form>
             </div>
 
         <?php endforeach; ?>
@@ -116,10 +139,10 @@ if (!empty($cart)) {
         <h2>Total: €<?= number_format($total, 2) ?></h2>
 
         <div class="checkout-button-container">
-    <a href="checkout.php" class="checkout-btn">
-        Proceed to Checkout
-    </a>
-</div>
+            <a href="checkout.php" class="checkout-btn">
+                Proceed to Checkout
+            </a>
+        </div>
 
     <?php endif; ?>
 </main>
