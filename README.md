@@ -3,7 +3,7 @@ TechStore — Secure E-Commerce Web Application
 1. Project Title and Overview
 TechStore is an educational e-commerce web application for browsing and ordering electronics accessories. It was developed for the Secure Web Development assignment using PHP, MySQL, HTML, CSS and JavaScript. The project focuses on secure authentication, database access, session management, input validation and protection against common web application vulnerabilities.
 
-Live application: TechStore
+Live application: https://secure-web.infinityfreeapp.com
 
 The application supports guest browsing and authenticated customer purchasing. It is a demonstration store; no real payments are processed.
 2. Features and Security Objectives
